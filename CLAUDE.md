@@ -15,7 +15,7 @@ Client macOS -> Worker personale -> API macOSicons
 
 L'app non contiene una chiave macOSicons, un endpoint condiviso o un proxy secret. `WorkerConfigurationStore` salva l'URL HTTPS in `UserDefaults` e `CLIENT_AUTH_TOKEN` nel Portachiavi. `GET /health` richiede il bearer token e deve rispondere esattamente `{ "ok": true, "version": 1 }`; `POST /search` riceve soltanto `{ query, searchOptions }`.
 
-Al primo avvio `WorkerSetupView` offre un'unica CTA per copiare `AgentWorkerSetupPrompt.text`: il messaggio istruisce un agente AI a pubblicare il Worker personale, mettere i due secret su Cloudflare, verificare `/health` e restituire soltanto URL e token. Non introdurre un endpoint condiviso, un MCP obbligatorio o segreti nel client per semplificare questo flusso.
+Al primo avvio `WorkerSetupView` offre un'unica CTA per copiare `AgentWorkerSetupPrompt.text`: il messaggio istruisce un agente AI a pubblicare il Worker personale, recuperare la chiave personale dalla UI ufficiale macOSicons quando dispone di un browser autenticato, mettere i due secret su Cloudflare, verificare `/health` e restituire soltanto URL e token. Se incontra consenso ai termini, verifica email, password, 2FA, pagamento o non ha browser, deve fermarsi e chiedere il minimo intervento necessario all'utente. macOSicons non offre un endpoint pubblico per provisioning, OAuth device flow, MCP o estensione browser ufficiale: i browser agent sono soltanto trasporti per la UI web. Non introdurre un endpoint condiviso, un MCP obbligatorio o segreti nel client per semplificare questo flusso.
 
 ## Comandi verificati
 

@@ -19,10 +19,10 @@ Applicazione macOS nativa per cercare icone su macOSicons e applicarle a bundle 
 ## Avvio rapido
 
 1. Apri `MacOS Icons.xcodeproj` in Xcode, scegli il tuo Team in Signing & Capabilities ed esegui il target `MacOS Icons`.
-2. Al primo avvio fai clic su “Copia il messaggio per il tuo agente” e invialo al tuo agente AI. Userà il Worker dalla cartella [`worker`](worker/README.md), ti chiederà soltanto la tua `MACOSICONS_API_KEY` e pubblicherà il Worker nel tuo account Cloudflare.
+2. Al primo avvio fai clic su “Copia il messaggio per il tuo agente” e invialo al tuo agente AI. Userà il Worker dalla cartella [`worker`](worker/README.md) e pubblicherà il Worker nel tuo account Cloudflare. Se l'agente può controllare un browser autenticato, apre il dashboard ufficiale macOSicons, crea o recupera la chiave personale e la salva direttamente nel secret store del Worker. In assenza di questa capacità, si ferma solo per i passaggi personali, come verifica email, 2FA, pagamento o la consegna della chiave dopo che l'hai ottenuta.
 3. Incolla nell’app l’URL HTTPS e il `CLIENT_AUTH_TOKEN` restituiti dall’agente. L’app esegue `GET /health` prima di salvare i valori.
 
-La chiave API macOSicons non viene mai chiesta dall'app e non attraversa la rete dal Mac. Il Worker la conserva nel suo secret store e la usa soltanto per chiamare l'upstream.
+La chiave API macOSicons non viene mai chiesta dall'app e non attraversa la rete dal Mac. Il Worker la conserva nel suo secret store e la usa soltanto per chiamare l'upstream. macOSicons non fornisce un endpoint di provisioning, un OAuth device flow, un MCP o un'estensione browser ufficiale: Claude in Chrome, ChatGPT in Chrome e Aside sono soltanto possibili trasporti per automatizzare la UI ufficiale, non integrazioni richieste dall'app.
 
 ## Build e test
 
